@@ -1,0 +1,9 @@
+build/
+bin/
+.gradle/
+*.class
+*.jar
+out/
+.idea/
+*.iml
+skript-aliases/
