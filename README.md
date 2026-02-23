@@ -2,7 +2,50 @@
 
 ---
 
-# Skript
+# Fkript — Skript for Folia
+
+> **This is a Folia-compatible fork of [SkriptLang/Skript](https://github.com/SkriptLang/Skript) 2.14.1.**
+> Original project and all credits belong to the Skript team. Licensed under GPL-3.0.
+
+## What is Fkript?
+
+Fkript is a port of Skript 2.14.1 to [Folia](https://github.com/PaperMC/Folia) — PaperMC's fork that uses a thread-per-region model.
+Vanilla Skript crashes on Folia because it calls Bukkit API from wrong threads. This fork fixes that.
+
+## What was changed
+
+| File | Fix |
+|------|-----|
+| `FoliaScheduler.java` | Correct scheduler routing — entity/region/global |
+| `EffCommand.java` | Player commands via `CommandMap.dispatch()` on entity scheduler |
+| `ExprTime.java` | `setTime()` wrapped in global scheduler |
+| `WeatherType.java` | `setWeather()` wrapped in global scheduler |
+| `EffIgnite.java` | Region ownership check + `runForEntity` fallback |
+| `EffKill.java` | Region ownership check + `runForEntity` fallback |
+| `Skript.java` | Folia-aware `dispatchCommand()` using `CommandMap` |
+
+## Testing
+
+Tested on **Folia 1.21.8** with 23 automated Skript tests covering:
+commands, events, variables, loops, functions, scheduling, entity manipulation,
+block manipulation, teleportation, visual effects, and more — all passing.
+
+## How to build
+
+```bash
+gradlew clean build -x test -x checkstyleMain -x checkstyleTest  # Windows
+./gradlew clean build -x test -x checkstyleMain -x checkstyleTest # Linux/Mac
+```
+
+## Compatibility
+
+- **Folia 1.21.x** ✅
+- **Paper/Spigot** — should still work (schedulers fall back gracefully)
+- **Skript addons** — may or may not work depending on their own thread-safety
+
+---
+
+# Skript (original)
 **Skript** is a Minecraft plugin for Paper, which allows server owners and other people
 to modify their servers without learning Java. It can also be useful if you
 *do* know Java; some tasks are quicker to do with Skript, and so it can be used
