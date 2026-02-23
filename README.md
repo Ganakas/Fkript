@@ -1,4 +1,4 @@
-![Skript Language](.github/assets/Cover.jpg)
+![Fkript](.github/assets/Cover.png)
 
 ---
 
