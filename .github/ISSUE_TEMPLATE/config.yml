@@ -1,11 +1,8 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
+    - name: Fkript on GitHub
+      url: https://github.com/Ganakas/Fkript
+      about: Folia-compatible fork of Skript 2.14.1
     - name: Skript Documentation
       url: https://docs.skriptlang.org
-      about: Need help getting started? Check out the docs!
-    - name: SkUnity Discord
-      url: https://discord.gg/0l3WlzBPKX7WNjkf
-      about: Need help with your scripts? Come ask on Discord!
-    - name: Skript Chat Discord
-      url: https://discord.gg/V4qFVnh
-      about: Need help with your scripts? Come ask on Discord!
+      about: Need help getting started? Check out the original Skript docs!
